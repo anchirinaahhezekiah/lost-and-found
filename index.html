@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lost & Found Portal</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔍 Lost & Found Portal</h1>
+            <p class="tagline">Helping reunite people with their belongings</p>
+        </header>
+
+        <div class="controls">
+            <button class="btn btn-primary" onclick="openPostModal()">+ Post Item</button>
+            
+            <div class="filter-group">
+                <select id="typeFilter" onchange="applyFilters()">
+                    <option value="all">All Items</option>
+                    <option value="lost">Lost Items</option>
+                    <option value="found">Found Items</option>
+                </select>
+
+                <select id="categoryFilter" onchange="applyFilters()">
+                    <option value="all">All Categories</option>
+                    <option value="Phone">Phones</option>
+                    <option value="Pet">Pets</option>
+                    <option value="ID">IDs</option>
+                    <option value="Wallet">Wallets</option>
+                    <option value="Keys">Keys</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <input type="text" id="searchBox" placeholder="Search..." onkeyup="applyFilters()">
+            </div>
+        </div>
+
+        <div class="items-grid" id="itemsGrid"></div>
+    </div>
+
+    <!-- Post Item Modal -->
+    <div class="modal" id="postModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Post an Item</h2>
+                <button class="close-btn" onclick="closePostModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <form id="postForm" onsubmit="handleSubmit(event)">
+                    <div class="form-group">
+                        <label>Item Status *</label>
+                        <select id="itemType" required>
+                            <option value="lost">Lost</option>
+                            <option value="found">Found</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Category *</label>
+                            <select id="category" required>
+                                <option value="Phone">Phone</option>
+                                <option value="Pet">Pet</option>
+                                <option value="ID">ID</option>
+                                <option value="Wallet">Wallet</option>
+                                <option value="Keys">Keys</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Date *</label>
+                            <input type="date" id="itemDate" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Title *</label>
+                        <input type="text" id="itemTitle" placeholder="e.g., Black iPhone 13" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Description *</label>
+                        <textarea id="itemDescription" placeholder="Provide detailed description..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Location *</label>
+                        <input type="text" id="itemLocation" placeholder="e.g., Downtown Mall" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Image URL (optional)</label>
+                        <input type="url" id="itemImage" placeholder="https://example.com/image.jpg">
+                    </div>
+
+                    <div id="map"></div>
+
+                    <h3 style="margin: 20px 0 15px 0; color: #667eea;">Contact Information</h3>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Your Name *</label>
+                            <input type="text" id="contactName" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Phone *</label>
+                            <input type="tel" id="contactPhone" placeholder="+233 20 123 4567" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email *</label>
+                        <input type="email" id="contactEmail" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">Submit</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Item Detail Modal -->
+    <div class="modal" id="detailModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="detailTitle"></h2>
+                <button class="close-btn" onclick="closeDetailModal()">×</button>
+            </div>
+            <div class="modal-body" id="detailBody"></div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
